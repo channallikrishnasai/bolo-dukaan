@@ -31,7 +31,7 @@
   let tries = 0, tableUrl = null, done = false;
   function finish(state, s) {
     done = true;
-    const back = tableUrl ? `<a class="btn block" href="${tableUrl}">Back to my table</a>` : "";
+    const back = tableUrl ? `<a class="btn block" href="${tableUrl}">Back to my table</a><a class="btn-ghost block" style="margin-top:10px" href="/experience?table=${encodeURIComponent(tableUrl.split("/").pop())}">Share your experience</a>` : "";
     if (state === "paid") {
       $("orb").outerHTML = `<div class="thanks-orb">✓</div>`;
       $("title").innerHTML = `Paid <span class="hot-text serif-i">${BD.rupees(s.payment ? s.payment.amount_paise : s.bill_paise)}</span>`;

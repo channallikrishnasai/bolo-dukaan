@@ -216,7 +216,7 @@
   // ---------- owner chrome ----------
   BD.logoSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M12 4V2.5"/><path d="M3 15h18"/><path d="M8 19h8"/></svg>`;
   BD.ownerNav = function (active) {
-    const links = [["/dashboard", "Dashboard"], ["/owner/menu", "Menu"], ["/owner/qr", "QR codes"], ["/owner/setup", "Setup"]];
+    const links = [["/dashboard", "Dashboard"], ["/owner/menu", "Menu"], ["/owner/qr", "QR codes"], ["/owner/experiences", "Experiences"], ["/owner/setup", "Setup"]];
     const nav = document.getElementById("nav");
     if (!nav) return;
     nav.innerHTML = `<div class="container">

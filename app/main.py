@@ -315,6 +315,8 @@ PAGES = {
     "/owner/qr": "qr.html",
     "/dashboard": "dashboard.html",
     "/paid": "paid.html",
+    "/experience": "experience.html",
+    "/owner/experiences": "owner_experiences.html",
 }
 
 
@@ -336,6 +338,74 @@ def table_page(req: Request, token: str):
 @route("GET", "/favicon.ico")
 def favicon(req: Request):
     return file_response(config.STATIC_DIR / "img" / "logo.svg", cache="public, max-age=86400")
+
+
+# ===================================================================== guest experiences
+
+def _experience_discount(likes: int) -> int:
+    """A transparent estimate; the owner verifies the actual post before granting it."""
+    return 15 if likes >= 500 else 10 if likes >= 100 else 5
+
+
+@route("GET", "/api/t/{token}/experience")
+def experience_context(req: Request, token: str):
+    with db() as conn:
+        table = _table_by_token(conn, token)
+    return {"restaurant": table["restaurant_name"]}
+
+
+@route("POST", "/api/t/{token}/experience")
+def experience_submit(req: Request, token: str):
+    d = req.json()
+    story = _str(d, "story", 0, 1200, "your experience")
+    social_url = _str(d, "social_url", 0, 500, "social post link")
+    if not story and not social_url:
+        raise HTTPError(400, "Add your experience or a social post link")
+    if social_url and not re.fullmatch(r"https?://[^\s]+", social_url, re.I):
+        raise HTTPError(400, "Please enter a full link starting with https://")
+    platform = _str(d, "platform", 1, 20, "post type").lower()
+    if platform not in ("post", "instagram", "snapchat"):
+        raise HTTPError(400, "Choose a post, Instagram or Snapchat")
+    likes = _int(d, "claimed_likes", 0, 10_000_000, "likes")
+    suggested = _experience_discount(likes)
+    with db() as conn:
+        table = _table_by_token(conn, token)
+        post_id = conn.execute(
+            "INSERT INTO experience_posts (restaurant_id, guest_name, contact, story, platform, social_url, claimed_likes, suggested_discount, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (table["restaurant_id"], _str(d, "guest_name", 1, 80, "your name"), _str(d, "contact", 4, 120, "your contact"),
+             story, platform, social_url, likes, suggested, now_iso()),
+        ).lastrowid
+    return {"ok": True, "id": post_id, "suggested_discount": suggested,
+            "message": f"Thanks! Your submission is pending verification. You may receive up to {suggested}% off."}
+
+
+@route("GET", "/api/owner/experiences")
+def owner_experiences(req: Request):
+    owner = require_owner(req)
+    with db() as conn:
+        posts = rows(conn.execute(
+            "SELECT * FROM experience_posts WHERE restaurant_id = ? ORDER BY id DESC", (owner["restaurant_id"],)
+        ))
+    return {"posts": posts}
+
+
+@route("POST", "/api/owner/experiences/{post_id:int}/review")
+def owner_experience_review(req: Request, post_id: int):
+    owner = require_owner(req)
+    d = req.json()
+    status = _str(d, "status", 1, 20, "review status").lower()
+    if status not in ("approved", "declined"):
+        raise HTTPError(400, "Choose approved or declined")
+    discount = _int(d, "discount_percent", 0, 100, "discount") if status == "approved" else 0
+    with db() as conn:
+        changed = conn.execute(
+            "UPDATE experience_posts SET status = ?, discount_percent = ? WHERE id = ? AND restaurant_id = ?",
+            (status, discount if status == "approved" else None, post_id, owner["restaurant_id"]),
+        ).rowcount
+    if not changed:
+        raise HTTPError(404, "Experience submission not found")
+    return {"ok": True}
 
 
 # ===================================================================== owner

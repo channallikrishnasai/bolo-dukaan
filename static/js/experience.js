@@ -1,0 +1,6 @@
+(function () {
+  const form = document.getElementById("experienceForm"), error = document.getElementById("formError"), table = BD.qs("table");
+  if (!table) { error.textContent = "Open this page from your table or payment confirmation so we can send your submission to the right restaurant."; form.querySelector("button").disabled = true; return; }
+  BD.api(`/api/t/${encodeURIComponent(table)}/experience`).then(x => { document.getElementById("restaurant").textContent = `Share your real experience with ${x.restaurant}.`; }).catch(x => { error.textContent = x.message; form.querySelector("button").disabled = true; });
+  form.addEventListener("submit", async e => { e.preventDefault(); error.textContent = ""; const button = form.querySelector("button"); const body = Object.fromEntries(new FormData(form)); BD.busy(button, true, "Sending…"); try { const out = await BD.api(`/api/t/${encodeURIComponent(table)}/experience`, { method:"POST", body }); document.getElementById("formWrap").classList.add("hidden"); document.getElementById("done").classList.remove("hidden"); document.getElementById("doneText").textContent = out.message; } catch (x) { error.textContent = x.message; } BD.busy(button, false); });
+})();

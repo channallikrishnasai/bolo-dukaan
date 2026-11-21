@@ -1,0 +1,12 @@
+{
+    "schema_version": 2,
+    "commit": "60b0ba8eb65e401a1902b5eb56e478f01a1b4ed1",
+    "indexed_at": "2026-11-21T10:25:47Z",
+    "project": "bolo-dukaan",
+    "nodes": 1330,
+    "edges": 5682,
+    "original_size": 7733248,
+    "compressed_size": 1059121,
+    "compression_level": 9,
+    "reconcile_basis": "git-clean-head"
+}

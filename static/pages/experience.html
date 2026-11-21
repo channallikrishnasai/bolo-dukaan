@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0613">
+<title>Share your experience · Bolo Dukaan</title>
+<link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css"><link rel="stylesheet" href="/static/css/experience.css"><script src="/static/js/common.js"></script>
+</head>
+<body><div class="grain"></div><main class="app experience-page">
+  <section class="experience-intro"><a class="brand" href="/"><span class="brand-mark">B</span><span class="word">Bolo Dukaan</span></a><p class="muted" id="restaurant">Share a real experience. We reward genuine stories.</p><h1>Made your visit worth talking about?</h1><p>Post your experience here, or share an Instagram or Snapchat link. Engagement and the quality of your content help the restaurant decide your discount.</p><div class="tiers" aria-label="Potential discount tiers"><span>Any post · up to 5%</span><span>100+ likes · up to 10%</span><span>500+ likes · up to 15%</span></div></section>
+  <section class="glass card-lg experience-form"><div id="formWrap"><h2>Tell us about it</h2><p class="muted small">Your discount is reviewed after the post is verified.</p><form id="experienceForm" class="stack" novalidate>
+    <label class="field"><span>Your name</span><input class="input" name="guest_name" maxlength="80" required autocomplete="name"></label>
+    <label class="field"><span>Phone or email for your discount</span><input class="input" name="contact" maxlength="120" required autocomplete="email"></label>
+    <label class="field"><span>Your experience <em>(or share a link below)</em></span><textarea class="input" name="story" rows="5" maxlength="1200" placeholder="What did you love about the food, service or vibe?"></textarea></label>
+    <div class="source-row"><label class="field"><span>Where did you post?</span><select class="input" name="platform"><option value="post">Posting here</option><option value="instagram">Instagram</option><option value="snapchat">Snapchat</option></select></label><label class="field"><span>Likes so far</span><input class="input" name="claimed_likes" type="number" min="0" max="10000000" value="0" inputmode="numeric"></label></div>
+    <label class="field"><span>Instagram or Snapchat link <em>(optional)</em></span><input class="input" name="social_url" type="url" maxlength="500" placeholder="https://..."></label>
+    <p class="err" id="formError" role="alert"></p><button class="btn lg block" type="submit">Send for discount review</button>
+  </form></div><div class="submitted hidden center" id="done"><div class="thanks-orb">✓</div><h2>Thank you for sharing</h2><p class="muted" id="doneText"></p><a class="btn-ghost" href="/">Back to Bolo Dukaan</a></div></section>
+</main><div id="toasts"></div><script src="/static/js/experience.js"></script></body></html>

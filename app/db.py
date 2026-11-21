@@ -221,6 +221,21 @@ CREATE TABLE IF NOT EXISTS join_attempts (
     fails INTEGER NOT NULL DEFAULT 0,
     blocked_until REAL NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS experience_posts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    restaurant_id INTEGER NOT NULL REFERENCES restaurants(id),
+    guest_name TEXT NOT NULL,
+    contact TEXT NOT NULL,
+    story TEXT NOT NULL DEFAULT '',
+    platform TEXT NOT NULL DEFAULT 'post',
+    social_url TEXT NOT NULL DEFAULT '',
+    claimed_likes INTEGER NOT NULL DEFAULT 0,
+    suggested_discount INTEGER NOT NULL DEFAULT 0,
+    discount_percent INTEGER,
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_experience_posts_rest ON experience_posts(restaurant_id, status, id DESC);
 CREATE INDEX IF NOT EXISTS idx_sessions_table ON table_sessions(table_id, status);
 CREATE INDEX IF NOT EXISTS idx_orders_session ON orders(session_id);
 CREATE INDEX IF NOT EXISTS idx_items_order ON order_items(order_id);
